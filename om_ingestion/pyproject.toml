@@ -1,0 +1,11 @@
+[project]
+name = "om-ingestion"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openmetadata-ingestion==1.11.5.0",
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.1",
+]

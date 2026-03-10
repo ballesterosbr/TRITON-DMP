@@ -1,0 +1,48 @@
+# PostgreSQL
+version: '3.9'
+services:
+  db:
+    image: postgres:latest
+    container_name: postgres_openmetadata
+    # set shared memory limit when using docker-compose
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: Passw0rd
+      POSTGRES_USER: admin
+      POSTGRES_DB: postgres
+      PGPORT: 5433
+    ports:
+      - "5433:5433"
+    volumes:
+      - ./.postgres_data:/var/lib/postgresql/data
+    networks:
+      - openmetadata-docker_app_net
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_openmetadata
+    ports:
+      - "8088:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    depends_on:
+      - db
+    networks:
+      - openmetadata-docker_app_net
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer_openmetadata
+    ports:
+      - "8085:8085"
+    depends_on:
+      - db
+    networks:
+      - openmetadata-docker_app_net
+
+networks:
+  openmetadata-docker_app_net:
+    external: true
